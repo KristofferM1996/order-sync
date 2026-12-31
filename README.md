@@ -4,6 +4,8 @@
 
 **Moves orders from a web shop to Microsoft Dynamics 365 Business Central, so that every order arrives exactly once.**
 
+![Sales orders from the chess shop in Business Central, with the web shop's order number in its own column](docs/business-central.png)
+
 The shop sells chess equipment and is made up. Business Central is real: a trial version with Microsoft's demo company. Here is what happened with 24 example orders:
 
 | Result | Orders |
