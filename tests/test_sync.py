@@ -45,7 +45,7 @@ def world(tmp_path):
 def test_all_pages_are_fetched_and_a_second_run_sends_nothing(world):
     assert world.run() == (24, {"sent": 22, "refused": 1}, [])
     assert world.status("W10010")[1].startswith("the lines add up to")
-    assert world.status("W10018") == ("review", "refused by the ERP: unknown product KOPP-ROSA")
+    assert world.status("W10018") == ("review", "refused by the ERP: unknown product BRETT-GLASS")
     assert world.run() == (0, {}, [])
     assert len(world.erp_app.state.saved) == 22
 
@@ -84,7 +84,7 @@ def test_erp_down_stops_after_three_orders_and_continues_next_time(world):
 def test_a_corrected_order_is_sent(world):
     world.run()
     lines = json.loads((DATA / "orders.json").read_text(encoding="utf-8"))[17]["lines"]
-    lines[0]["sku"] = "KOPP-HVIT"
+    lines[0]["sku"] = "BRETT-VINYL"
     world.change("W10018", lines=lines)
     assert world.run() == (1, {"sent": 1}, [])
 

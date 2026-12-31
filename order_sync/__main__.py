@@ -1,4 +1,5 @@
 import argparse
+import json
 import logging
 import os
 import sys
@@ -51,6 +52,19 @@ def demo(database):
         print_report(database, name)
 
 
+def business_central(database, company, customer):
+    """The made-up shop, but a real Business Central."""
+    from demo.systems import DATA, SHOP_KEY, Running, create_shop
+
+    from .business_central import BusinessCentral
+
+    erp = BusinessCentral.from_folder(company, customer)
+    added = erp.add_products(json.loads((DATA / "products.json").read_text(encoding="utf-8")))
+    print(f"Signed in to {company}. Products added: {added}.")
+    with Running(create_shop()) as shop_url:
+        return run_sync(Shop(shop_url, SHOP_KEY), erp, database)
+
+
 def main():
     parser = argparse.ArgumentParser(prog="order_sync", description="Move orders from a web shop to an ERP system")
     parser.add_argument("--db", type=Path, default=Path("output/orders.db"))
@@ -59,6 +73,9 @@ def main():
     sync = commands.add_parser("sync", help="run once. Keys are read from SHOP_API_KEY and ERP_API_KEY")
     sync.add_argument("--shop-url", required=True)
     sync.add_argument("--erp-url", required=True)
+    central = commands.add_parser("business-central", help="send the example orders to your own Business Central")
+    central.add_argument("--company", required=True)
+    central.add_argument("--customer", required=True, help="number of the customer that all web orders belong to")
     commands.add_parser("report", help="show one of the SQL reports").add_argument("name", choices=REPORTS)
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s", stream=sys.stdout)
@@ -77,6 +94,8 @@ def main():
         if args.command == "report":
             print_report(database, args.name)
             return 0
+        if args.command == "business-central":
+            return business_central(database, args.company, args.customer)
         shop = Shop(args.shop_url.rstrip("/"), os.environ["SHOP_API_KEY"])
         erp = Erp(args.erp_url.rstrip("/"), os.environ["ERP_API_KEY"])
         return run_sync(shop, erp, database)

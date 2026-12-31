@@ -7,12 +7,12 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "KANNE-06",
+    "sku": "SETT-REISE",
     "quantity": 1,
-    "unit_price": "299.00"
+    "unit_price": "249.00"
    }
   ],
-  "total": "299.00"
+  "total": "249.00"
  },
  {
   "order_no": "W10002",
@@ -22,22 +22,22 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "KOPP-HVIT",
+    "sku": "BRETT-VINYL",
     "quantity": 1,
-    "unit_price": "89.00"
+    "unit_price": "149.00"
    },
    {
-    "sku": "TE-GRONN",
+    "sku": "BRIKKER-TRE",
     "quantity": 2,
-    "unit_price": "79.00"
+    "unit_price": "649.00"
    },
    {
-    "sku": "FILTER-100",
+    "sku": "KLOKKE-DIG",
     "quantity": 1,
-    "unit_price": "39.00"
+    "unit_price": "549.00"
    }
   ],
-  "total": "286.00"
+  "total": "1996.00"
  },
  {
   "order_no": "W10003",
@@ -47,17 +47,17 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "KOPP-HVIT",
+    "sku": "BRETT-VINYL",
     "quantity": 1,
-    "unit_price": "89.00"
+    "unit_price": "149.00"
    },
    {
-    "sku": "SKJE-MAL",
+    "sku": "BAG-KLUBB",
     "quantity": 4,
-    "unit_price": "49.00"
+    "unit_price": "179.00"
    }
   ],
-  "total": "285.00"
+  "total": "865.00"
  },
  {
   "order_no": "W10004",
@@ -67,22 +67,22 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "KOPP-HVIT",
+    "sku": "BRETT-VINYL",
     "quantity": 1,
-    "unit_price": "89.00"
+    "unit_price": "149.00"
    },
    {
-    "sku": "SKJE-MAL",
+    "sku": "BAG-KLUBB",
     "quantity": 4,
-    "unit_price": "49.00"
+    "unit_price": "179.00"
    },
    {
-    "sku": "TERMOS-1L",
+    "sku": "NOTATBOK",
     "quantity": 1,
-    "unit_price": "349.00"
+    "unit_price": "59.00"
    }
   ],
-  "total": "634.00"
+  "total": "924.00"
  },
  {
   "order_no": "W10005",
@@ -92,22 +92,22 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "TE-GRONN",
+    "sku": "BRIKKER-TRE",
     "quantity": 2,
-    "unit_price": "79.00"
-   },
-   {
-    "sku": "SKJE-MAL",
-    "quantity": 1,
-    "unit_price": "49.00"
-   },
-   {
-    "sku": "KVERN-01",
-    "quantity": 3,
     "unit_price": "649.00"
+   },
+   {
+    "sku": "BAG-KLUBB",
+    "quantity": 1,
+    "unit_price": "179.00"
+   },
+   {
+    "sku": "BRIKKER-PLAST",
+    "quantity": 3,
+    "unit_price": "199.00"
    }
   ],
-  "total": "2154.00"
+  "total": "2074.00"
  },
  {
   "order_no": "W10006",
@@ -117,22 +117,22 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "TE-GRONN",
+    "sku": "BRIKKER-TRE",
     "quantity": 2,
-    "unit_price": "79.00"
+    "unit_price": "649.00"
    },
    {
-    "sku": "KAFFE-500",
+    "sku": "BRETT-TRE",
     "quantity": 3,
-    "unit_price": "119.00"
+    "unit_price": "899.00"
    },
    {
-    "sku": "FILTER-100",
+    "sku": "KLOKKE-DIG",
     "quantity": 1,
-    "unit_price": "39.00"
+    "unit_price": "549.00"
    }
   ],
-  "total": "554.00"
+  "total": "4544.00"
  },
  {
   "order_no": "W10007",
@@ -142,12 +142,12 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "KAFFE-500",
+    "sku": "BRETT-TRE",
     "quantity": 2,
-    "unit_price": "119.00"
+    "unit_price": "899.00"
    }
   ],
-  "total": "238.00"
+  "total": "1798.00"
  },
  {
   "order_no": "W10008",
@@ -157,22 +157,22 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "KANNE-06",
+    "sku": "SETT-REISE",
     "quantity": 4,
-    "unit_price": "299.00"
+    "unit_price": "249.00"
    },
    {
-    "sku": "SKJE-MAL",
+    "sku": "BAG-KLUBB",
     "quantity": 4,
-    "unit_price": "49.00"
+    "unit_price": "179.00"
    },
    {
-    "sku": "TE-GRONN",
+    "sku": "BRIKKER-TRE",
     "quantity": 3,
-    "unit_price": "79.00"
+    "unit_price": "649.00"
    }
   ],
-  "total": "1629.00"
+  "total": "3659.00"
  },
  {
   "order_no": "W10009",
@@ -182,12 +182,12 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "KVERN-01",
+    "sku": "BRIKKER-PLAST",
     "quantity": 1,
-    "unit_price": "649.00"
+    "unit_price": "199.00"
    }
   ],
-  "total": "649.00"
+  "total": "199.00"
  },
  {
   "order_no": "W10010",
@@ -197,22 +197,22 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "SKJE-MAL",
+    "sku": "BAG-KLUBB",
     "quantity": 4,
-    "unit_price": "49.00"
+    "unit_price": "179.00"
    },
    {
-    "sku": "TE-GRONN",
+    "sku": "BRIKKER-TRE",
     "quantity": 3,
-    "unit_price": "79.00"
+    "unit_price": "649.00"
    },
    {
-    "sku": "TERMOS-1L",
+    "sku": "NOTATBOK",
     "quantity": 1,
-    "unit_price": "349.00"
+    "unit_price": "59.00"
    }
   ],
-  "total": "882.00"
+  "total": "2822.00"
  },
  {
   "order_no": "W10011",
@@ -222,17 +222,17 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "TE-GRONN",
+    "sku": "BRIKKER-TRE",
     "quantity": 3,
-    "unit_price": "79.00"
+    "unit_price": "649.00"
    },
    {
-    "sku": "KANNE-06",
+    "sku": "SETT-REISE",
     "quantity": 2,
-    "unit_price": "299.00"
+    "unit_price": "249.00"
    }
   ],
-  "total": "835.00"
+  "total": "2445.00"
  },
  {
   "order_no": "W10012",
@@ -242,17 +242,17 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "KAFFE-500",
+    "sku": "BRETT-TRE",
     "quantity": 1,
-    "unit_price": "119.00"
+    "unit_price": "899.00"
    },
    {
-    "sku": "TERMOS-1L",
+    "sku": "NOTATBOK",
     "quantity": 3,
-    "unit_price": "349.00"
+    "unit_price": "59.00"
    }
   ],
-  "total": "1166.00"
+  "total": "1076.00"
  },
  {
   "order_no": "W10013",
@@ -262,17 +262,17 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "SKJE-MAL",
+    "sku": "BAG-KLUBB",
     "quantity": 4,
-    "unit_price": "49.00"
+    "unit_price": "179.00"
    },
    {
-    "sku": "FILTER-100",
+    "sku": "KLOKKE-DIG",
     "quantity": 1,
-    "unit_price": "39.00"
+    "unit_price": "549.00"
    }
   ],
-  "total": "235.00"
+  "total": "1265.00"
  },
  {
   "order_no": "W10014",
@@ -282,17 +282,17 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "SKJE-MAL",
+    "sku": "BAG-KLUBB",
     "quantity": 1,
-    "unit_price": "49.00"
+    "unit_price": "179.00"
    },
    {
-    "sku": "TERMOS-1L",
+    "sku": "NOTATBOK",
     "quantity": 1,
-    "unit_price": "349.00"
+    "unit_price": "59.00"
    }
   ],
-  "total": "398.00"
+  "total": "238.00"
  },
  {
   "order_no": "W10015",
@@ -302,17 +302,17 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "SKJE-MAL",
+    "sku": "BAG-KLUBB",
     "quantity": 4,
-    "unit_price": "49.00"
+    "unit_price": "179.00"
    },
    {
-    "sku": "TE-GRONN",
+    "sku": "BRIKKER-TRE",
     "quantity": 3,
-    "unit_price": "79.00"
+    "unit_price": "649.00"
    }
   ],
-  "total": "433.00"
+  "total": "2663.00"
  },
  {
   "order_no": "W10016",
@@ -322,17 +322,17 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "TE-GRONN",
+    "sku": "BRIKKER-TRE",
     "quantity": 1,
-    "unit_price": "79.00"
+    "unit_price": "649.00"
    },
    {
-    "sku": "FILTER-100",
+    "sku": "KLOKKE-DIG",
     "quantity": 4,
-    "unit_price": "39.00"
+    "unit_price": "549.00"
    }
   ],
-  "total": "235.00"
+  "total": "2845.00"
  },
  {
   "order_no": "W10017",
@@ -342,17 +342,17 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "TE-GRONN",
+    "sku": "BRIKKER-TRE",
     "quantity": 2,
-    "unit_price": "79.00"
+    "unit_price": "649.00"
    },
    {
-    "sku": "TERMOS-1L",
+    "sku": "NOTATBOK",
     "quantity": 4,
-    "unit_price": "349.00"
+    "unit_price": "59.00"
    }
   ],
-  "total": "1554.00"
+  "total": "1534.00"
  },
  {
   "order_no": "W10018",
@@ -362,17 +362,17 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "KOPP-ROSA",
+    "sku": "BRETT-GLASS",
     "quantity": 4,
-    "unit_price": "89.00"
+    "unit_price": "149.00"
    },
    {
-    "sku": "SKJE-MAL",
+    "sku": "BAG-KLUBB",
     "quantity": 4,
-    "unit_price": "49.00"
+    "unit_price": "179.00"
    }
   ],
-  "total": "552.00"
+  "total": "1312.00"
  },
  {
   "order_no": "W10019",
@@ -382,12 +382,12 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "KANNE-06",
+    "sku": "SETT-REISE",
     "quantity": 3,
-    "unit_price": "299.00"
+    "unit_price": "249.00"
    }
   ],
-  "total": "897.00"
+  "total": "747.00"
  },
  {
   "order_no": "W10020",
@@ -397,17 +397,17 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "KANNE-06",
+    "sku": "SETT-REISE",
     "quantity": 2,
-    "unit_price": "299.00"
+    "unit_price": "249.00"
    },
    {
-    "sku": "KOPP-HVIT",
+    "sku": "BRETT-VINYL",
     "quantity": 1,
-    "unit_price": "89.00"
+    "unit_price": "149.00"
    }
   ],
-  "total": "687.00"
+  "total": "647.00"
  },
  {
   "order_no": "W10021",
@@ -417,12 +417,12 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "KVERN-01",
+    "sku": "BRIKKER-PLAST",
     "quantity": 1,
-    "unit_price": "649.00"
+    "unit_price": "199.00"
    }
   ],
-  "total": "649.00"
+  "total": "199.00"
  },
  {
   "order_no": "W10022",
@@ -432,22 +432,22 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "TE-GRONN",
+    "sku": "BRIKKER-TRE",
     "quantity": 1,
-    "unit_price": "79.00"
+    "unit_price": "649.00"
    },
    {
-    "sku": "SKJE-MAL",
+    "sku": "BAG-KLUBB",
     "quantity": 2,
-    "unit_price": "49.00"
+    "unit_price": "179.00"
    },
    {
-    "sku": "KANNE-06",
+    "sku": "SETT-REISE",
     "quantity": 4,
-    "unit_price": "299.00"
+    "unit_price": "249.00"
    }
   ],
-  "total": "1373.00"
+  "total": "2003.00"
  },
  {
   "order_no": "W10023",
@@ -457,22 +457,22 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "TERMOS-1L",
+    "sku": "NOTATBOK",
     "quantity": 1,
-    "unit_price": "349.00"
+    "unit_price": "59.00"
    },
    {
-    "sku": "KOPP-HVIT",
+    "sku": "BRETT-VINYL",
     "quantity": 4,
-    "unit_price": "89.00"
+    "unit_price": "149.00"
    },
    {
-    "sku": "SKJE-MAL",
+    "sku": "BAG-KLUBB",
     "quantity": 4,
-    "unit_price": "49.00"
+    "unit_price": "179.00"
    }
   ],
-  "total": "901.00"
+  "total": "1371.00"
  },
  {
   "order_no": "W10024",
@@ -482,16 +482,16 @@
   "currency": "NOK",
   "lines": [
    {
-    "sku": "KOPP-HVIT",
+    "sku": "BRETT-VINYL",
     "quantity": 4,
-    "unit_price": "89.00"
+    "unit_price": "149.00"
    },
    {
-    "sku": "KVERN-01",
+    "sku": "BRIKKER-PLAST",
     "quantity": 1,
-    "unit_price": "649.00"
+    "unit_price": "199.00"
    }
   ],
-  "total": "1005.00"
+  "total": "795.00"
  }
 ]

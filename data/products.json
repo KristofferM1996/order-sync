@@ -1,10 +1,34 @@
-[
- "KAFFE-500",
- "KOPP-HVIT",
- "TE-GRONN",
- "KVERN-01",
- "FILTER-100",
- "TERMOS-1L",
- "KANNE-06",
- "SKJE-MAL"
-]
+{
+ "BRETT-TRE": {
+  "name": "Wooden chess board, 50 cm",
+  "price": "899.00"
+ },
+ "BRETT-VINYL": {
+  "name": "Roll-up chess board",
+  "price": "149.00"
+ },
+ "BRIKKER-TRE": {
+  "name": "Wooden chess pieces",
+  "price": "649.00"
+ },
+ "BRIKKER-PLAST": {
+  "name": "Plastic chess pieces",
+  "price": "199.00"
+ },
+ "KLOKKE-DIG": {
+  "name": "Digital chess clock",
+  "price": "549.00"
+ },
+ "NOTATBOK": {
+  "name": "Scorebook, 50 games",
+  "price": "59.00"
+ },
+ "SETT-REISE": {
+  "name": "Magnetic travel set",
+  "price": "249.00"
+ },
+ "BAG-KLUBB": {
+  "name": "Bag for board and pieces",
+  "price": "179.00"
+ }
+}

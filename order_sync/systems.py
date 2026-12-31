@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 import requests
 
 from .http import call
-from .orders import to_ore
+from .orders import to_ore, to_xml
 
 
 class Shop:
@@ -33,11 +33,12 @@ class Erp:
         self.session = requests.Session()
         self.session.headers["X-Api-Key"] = key
 
-    def send(self, xml):
+    def send(self, order, lines):
         """Returns (ERP number, "") or (None, reason) if the ERP does not accept the order.
 
         The ERP uses the order number to recognise an order it already has, so sending twice is safe.
         """
+        xml = to_xml(order["order_no"], order["customer_no"], order["ordered_at"], order["total_ore"], lines)
         headers = {"Content-Type": "application/xml"}
         response = call(self.session, "POST", f"{self.url}/sales-orders", data=xml, headers=headers, **self.options)
         if response.status_code in (400, 409, 422):

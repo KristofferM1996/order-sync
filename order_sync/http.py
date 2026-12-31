@@ -15,9 +15,9 @@ class SystemUnavailable(Exception):
     """The system did not answer properly, even after new attempts."""
 
 
-def call(session, method, url, sleep=time.sleep, **kwargs):
+def call(session, method, url, sleep=time.sleep, attempts=ATTEMPTS, **kwargs):
     """Tries again after a lost connection, 429 or 5xx. Other answers are returned to the caller."""
-    for attempt in range(1, ATTEMPTS + 1):
+    for attempt in range(1, attempts + 1):
         wait = 2 ** (attempt - 1)
         try:
             response = session.request(method, url, timeout=TIMEOUT, **kwargs)
@@ -31,6 +31,6 @@ def call(session, method, url, sleep=time.sleep, **kwargs):
             if asked.isdigit():
                 wait = min(int(asked), LONGEST_WAIT)
         log.warning("%s %s, attempt %s: %s", method, url.split("?")[0], attempt, problem)
-        if attempt < ATTEMPTS:
+        if attempt < attempts:
             sleep(wait)
     raise SystemUnavailable(f"{url.split('?')[0]}: {problem}")

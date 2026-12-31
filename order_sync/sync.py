@@ -5,7 +5,7 @@ from collections import Counter
 from datetime import UTC, datetime
 
 from .http import SystemUnavailable
-from .orders import read_order, to_xml
+from .orders import read_order
 
 MAX_FAILURES_IN_A_ROW = 3
 log = logging.getLogger("order_sync")
@@ -27,9 +27,8 @@ def send(erp, database):
         if failures >= MAX_FAILURES_IN_A_ROW:
             result["waiting"] += 1
             continue
-        xml = to_xml(number, order["customer_no"], order["ordered_at"], order["total_ore"], database.lines(number))
         try:
-            erp_no, reason = erp.send(xml)
+            erp_no, reason = erp.send(order, database.lines(number))
         except SystemUnavailable as error:
             # The order stays ready, and the next run tries again.
             log.error("Order %s was not sent: %s", number, error)

@@ -35,7 +35,7 @@ The demo makes the shop fail once and loses one answer from the ERP. Every order
 First run. The shop is down for a moment, and one answer from the ERP is lost:
 WARNING GET http://127.0.0.1:50691/orders, attempt 1: status 503
 WARNING POST http://127.0.0.1:50694/sales-orders, attempt 1: status 500
-WARNING Order W10018 was refused: unknown product KOPP-ROSA
+WARNING Order W10018 was refused: unknown product BRETT-GLASS
 New or changed: 24. Sent: 22. Refused: 1. Waiting: 0. Differences from the ERP: 0.
 
 Second run. Nothing is new, so nothing is sent again:
@@ -44,7 +44,7 @@ New or changed: 0. Sent: 0. Refused: 0. Waiting: 0. Differences from the ERP: 0.
 Review
 order_no  customer_no  ordered_at                 reason
 W10010    C207         2026-11-04T23:19:00+00:00  the lines add up to 782.00, but the total is 882.00
-W10018    C235         2026-11-07T07:58:00+00:00  refused by the ERP: unknown product KOPP-ROSA
+W10018    C235         2026-11-07T07:58:00+00:00  refused by the ERP: unknown product BRETT-GLASS
 ```
 
 Two of the 24 example orders have mistakes on purpose, to show where they end up.
