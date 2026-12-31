@@ -152,6 +152,8 @@ def test_an_order_that_is_there_twice_stops_the_run(world):
     world.state.orders.append(world.state.orders[0])
     with pytest.raises(ValueError, match="2 orders with the number"):
         world.erp._find(world.state.orders[0]["externalDocumentNumber"])
+    with pytest.raises(ValueError, match="more than one order"):
+        compare(world.erp, world.database)
 
 
 def test_a_wrong_company_or_customer_is_found_before_anything_is_sent(world):

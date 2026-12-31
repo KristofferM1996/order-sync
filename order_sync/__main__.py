@@ -102,6 +102,9 @@ def main():
     except (SystemUnavailable, requests.HTTPError) as error:
         print(f"Stopped: {error}. Run it again later. It continues where it stopped.")
         return 2
+    except ValueError as error:
+        print(f"Stopped: {error}. A person must look at this.")
+        return 2
     finally:
         database.close()
 

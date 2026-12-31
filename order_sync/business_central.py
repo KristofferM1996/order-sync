@@ -130,6 +130,9 @@ class BusinessCentral:
         rows = self._get(f"{self.url}/salesOrders", {
             "$filter": f"customerNumber eq '{self.customer}' and externalDocumentNumber ne ''",
             "$select": "number,externalDocumentNumber,totalAmountIncludingTax"})
+        numbers = [row["externalDocumentNumber"] for row in rows]
+        if twice := sorted({number for number in numbers if numbers.count(number) > 1}):
+            raise ValueError(f"Business Central has more than one order with the number {', '.join(twice)}")
         for row in rows:
             total = int((Decimal(str(row["totalAmountIncludingTax"])) * 100).to_integral_value())
             yield row["externalDocumentNumber"], row["number"], total

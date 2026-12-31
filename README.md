@@ -2,14 +2,24 @@
 
 [![Tests](https://github.com/KristofferM1996/order-sync/actions/workflows/tests.yml/badge.svg)](https://github.com/KristofferM1996/order-sync/actions/workflows/tests.yml)
 
-An integration in Python that moves orders from a web shop to an ERP system. The shop has a REST API with JSON, the ERP takes XML, and an SQL database in between keeps track of every order.
+**Moves orders from a web shop to Microsoft Dynamics 365 Business Central, so that every order arrives exactly once.**
 
-**Both systems are made up** and run on your own PC, so you can try it without any accounts.
+The shop sells chess equipment and is made up. Business Central is real: a trial version with Microsoft's demo company. Here is what happened with 24 example orders:
+
+| Result | Orders |
+|---|---:|
+| Arrived, and the total calculated by Business Central matches | 22 |
+| Stopped, because the lines did not add up to the total | 1 |
+| Refused by Business Central, because the product does not exist | 1 |
+
+The last two have mistakes on purpose. Running it again sent nothing.
+
+`Python` · `REST APIs` · `Business Central` · `Microsoft Entra ID` · `SQL` · `JSON and XML`
 
 ```mermaid
 flowchart LR
-    shop[Web shop<br>REST, JSON] -->|1. fetch new and changed orders| db[(SQL database)]
-    db -->|2. send checked orders| erp[ERP system<br>REST, XML]
+    shop[Web shop<br>made up] -->|1. fetch new and changed orders| db[(SQL database)]
+    db -->|2. send checked orders| erp[Business Central]
     erp -->|3. compare| db
     db --> person[Unclear orders<br>go to a person]
 ```
@@ -18,7 +28,11 @@ flowchart LR
 
 Moving data from one system to another is easy when everything works. The hard part is what happens when it does not. If the ERP saves an order but the answer is lost, should the order be sent again? If the program stops halfway, where does it continue? And how do you know that both systems have the same orders?
 
-## Try it
+**Business Central does not stop duplicates.** I sent it the same order number twice, and got two orders. So the program looks for the order before every attempt. In a run against the real system, I threw away the answer to one order. The program found the order and did not make a second one.
+
+## Try it without any accounts
+
+The program can also send to a small ERP that runs on your own PC and takes XML.
 
 You need Python 3.12 or newer.
 
@@ -43,7 +57,7 @@ New or changed: 0. Sent: 0. Refused: 0. Waiting: 0. Differences from the ERP: 0.
 
 Review
 order_no  customer_no  ordered_at                 reason
-W10010    C207         2026-11-04T23:19:00+00:00  the lines add up to 782.00, but the total is 882.00
+W10010    C207         2026-11-04T23:19:00+00:00  the lines add up to 2722.00, but the total is 2822.00
 W10018    C235         2026-11-07T07:58:00+00:00  refused by the ERP: unknown product BRETT-GLASS
 ```
 
@@ -56,9 +70,25 @@ python -m order_sync sync --shop-url http://127.0.0.1:8001 --erp-url http://127.
 python -m order_sync report daily_sales
 ```
 
+## Use it with your own Business Central
+
+1. Register an app in Microsoft Entra ID with the application permission `API.ReadWrite.All` for Business Central, and upload a certificate.
+2. Add the app on the page **Microsoft Entra Applications** in Business Central, with the permission set `D365 BUS FULL ACCESS`.
+3. Make one customer that all the web orders belong to.
+4. Put `config.json` (`{"tenant": "...", "client": "..."}`), `key.pem` and `cert.cer` in a folder named `.order-sync` in your home folder.
+
+```
+python -m order_sync --db output/bc.db business-central --company "CRONUS NO" --customer C00010
+```
+
+It adds the eight example products and then the orders. The product settings fit the Norwegian demo company.
+
 ## Choices worth explaining
 
-- **Sending twice is safe.** The ERP recognises an order by its number and returns the same receipt. So when an answer is lost, the program can try again without making a second order.
+- **The program signs in as itself, with a certificate.** No person's password is used, and there is no shared secret to leak. The private key never leaves the PC.
+- **An order and its lines are sent in one call.** If one product is unknown, Business Central saves nothing, so there are no half orders.
+- **Only problems with the order itself send it to a person.** A missing permission stops the whole run, so 22 good orders are not blamed for it.
+
 - **A page of orders and the time of the last change are saved in one transaction.** After a crash, the next run continues from the right place.
 - **Only temporary errors are tried again:** a lost connection, "too many requests" and server errors. The program waits longer each time, or as long as the system asks. A wrong key stops it at once.
 - **After three failures in a row it stops sending.** The remaining orders wait for the next run.
@@ -86,11 +116,13 @@ python -m ruff check .
 python -m pytest
 ```
 
-There are 30 tests. Eleven of them run the whole flow over HTTP, with pages, errors, lost answers and changed orders. GitHub Actions runs them on Windows and Linux.
+There are 36 tests. Most of them run the whole flow over HTTP, with pages, errors, lost answers and changed orders. The tests use a small copy of Business Central that follows the rules I saw in the real one. GitHub Actions runs them on Windows and Linux.
 
 ## Limits
 
-- Real systems have their own APIs and rules. `order_sync/systems.py` is the part that would change.
+- It is tried with a trial version and example orders, not in a real business.
+- If Business Central is slow and saves an order after the program has looked for it, there could still be two. The comparison would stop and say so.
+- The orders are not shipped or invoiced.
 - It runs once each time it is started. A scheduler must start it again, and only one run at a time.
 - SQLite fits one program on one PC. Several at once would need a database server.
 - Deleted orders and refunds are not handled.
