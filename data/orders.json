@@ -1,0 +1,497 @@
+[
+ {
+  "order_no": "W10001",
+  "customer_no": "C204",
+  "ordered_at": "2026-11-02T08:20:00+00:00",
+  "updated_at": "2026-11-02T08:25:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "KANNE-06",
+    "quantity": 1,
+    "unit_price": "299.00"
+   }
+  ],
+  "total": "299.00"
+ },
+ {
+  "order_no": "W10002",
+  "customer_no": "C205",
+  "ordered_at": "2026-11-02T15:52:00+00:00",
+  "updated_at": "2026-11-02T15:57:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "KOPP-HVIT",
+    "quantity": 1,
+    "unit_price": "89.00"
+   },
+   {
+    "sku": "TE-GRONN",
+    "quantity": 2,
+    "unit_price": "79.00"
+   },
+   {
+    "sku": "FILTER-100",
+    "quantity": 1,
+    "unit_price": "39.00"
+   }
+  ],
+  "total": "286.00"
+ },
+ {
+  "order_no": "W10003",
+  "customer_no": "C203",
+  "ordered_at": "2026-11-02T22:27:00+00:00",
+  "updated_at": "2026-11-02T22:32:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "KOPP-HVIT",
+    "quantity": 1,
+    "unit_price": "89.00"
+   },
+   {
+    "sku": "SKJE-MAL",
+    "quantity": 4,
+    "unit_price": "49.00"
+   }
+  ],
+  "total": "285.00"
+ },
+ {
+  "order_no": "W10004",
+  "customer_no": "C214",
+  "ordered_at": "2026-11-03T05:52:00+00:00",
+  "updated_at": "2026-11-03T05:57:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "KOPP-HVIT",
+    "quantity": 1,
+    "unit_price": "89.00"
+   },
+   {
+    "sku": "SKJE-MAL",
+    "quantity": 4,
+    "unit_price": "49.00"
+   },
+   {
+    "sku": "TERMOS-1L",
+    "quantity": 1,
+    "unit_price": "349.00"
+   }
+  ],
+  "total": "634.00"
+ },
+ {
+  "order_no": "W10005",
+  "customer_no": "C235",
+  "ordered_at": "2026-11-03T12:02:00+00:00",
+  "updated_at": "2026-11-03T12:07:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "TE-GRONN",
+    "quantity": 2,
+    "unit_price": "79.00"
+   },
+   {
+    "sku": "SKJE-MAL",
+    "quantity": 1,
+    "unit_price": "49.00"
+   },
+   {
+    "sku": "KVERN-01",
+    "quantity": 3,
+    "unit_price": "649.00"
+   }
+  ],
+  "total": "2154.00"
+ },
+ {
+  "order_no": "W10006",
+  "customer_no": "C235",
+  "ordered_at": "2026-11-03T19:52:00+00:00",
+  "updated_at": "2026-11-03T19:57:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "TE-GRONN",
+    "quantity": 2,
+    "unit_price": "79.00"
+   },
+   {
+    "sku": "KAFFE-500",
+    "quantity": 3,
+    "unit_price": "119.00"
+   },
+   {
+    "sku": "FILTER-100",
+    "quantity": 1,
+    "unit_price": "39.00"
+   }
+  ],
+  "total": "554.00"
+ },
+ {
+  "order_no": "W10007",
+  "customer_no": "C231",
+  "ordered_at": "2026-11-04T02:45:00+00:00",
+  "updated_at": "2026-11-04T02:50:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "KAFFE-500",
+    "quantity": 2,
+    "unit_price": "119.00"
+   }
+  ],
+  "total": "238.00"
+ },
+ {
+  "order_no": "W10008",
+  "customer_no": "C219",
+  "ordered_at": "2026-11-04T09:43:00+00:00",
+  "updated_at": "2026-11-04T09:48:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "KANNE-06",
+    "quantity": 4,
+    "unit_price": "299.00"
+   },
+   {
+    "sku": "SKJE-MAL",
+    "quantity": 4,
+    "unit_price": "49.00"
+   },
+   {
+    "sku": "TE-GRONN",
+    "quantity": 3,
+    "unit_price": "79.00"
+   }
+  ],
+  "total": "1629.00"
+ },
+ {
+  "order_no": "W10009",
+  "customer_no": "C236",
+  "ordered_at": "2026-11-04T16:15:00+00:00",
+  "updated_at": "2026-11-04T16:20:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "KVERN-01",
+    "quantity": 1,
+    "unit_price": "649.00"
+   }
+  ],
+  "total": "649.00"
+ },
+ {
+  "order_no": "W10010",
+  "customer_no": "C207",
+  "ordered_at": "2026-11-04T23:19:00+00:00",
+  "updated_at": "2026-11-04T23:24:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "SKJE-MAL",
+    "quantity": 4,
+    "unit_price": "49.00"
+   },
+   {
+    "sku": "TE-GRONN",
+    "quantity": 3,
+    "unit_price": "79.00"
+   },
+   {
+    "sku": "TERMOS-1L",
+    "quantity": 1,
+    "unit_price": "349.00"
+   }
+  ],
+  "total": "882.00"
+ },
+ {
+  "order_no": "W10011",
+  "customer_no": "C259",
+  "ordered_at": "2026-11-05T06:32:00+00:00",
+  "updated_at": "2026-11-05T06:37:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "TE-GRONN",
+    "quantity": 3,
+    "unit_price": "79.00"
+   },
+   {
+    "sku": "KANNE-06",
+    "quantity": 2,
+    "unit_price": "299.00"
+   }
+  ],
+  "total": "835.00"
+ },
+ {
+  "order_no": "W10012",
+  "customer_no": "C221",
+  "ordered_at": "2026-11-05T13:31:00+00:00",
+  "updated_at": "2026-11-05T13:36:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "KAFFE-500",
+    "quantity": 1,
+    "unit_price": "119.00"
+   },
+   {
+    "sku": "TERMOS-1L",
+    "quantity": 3,
+    "unit_price": "349.00"
+   }
+  ],
+  "total": "1166.00"
+ },
+ {
+  "order_no": "W10013",
+  "customer_no": "C253",
+  "ordered_at": "2026-11-05T20:44:00+00:00",
+  "updated_at": "2026-11-05T20:49:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "SKJE-MAL",
+    "quantity": 4,
+    "unit_price": "49.00"
+   },
+   {
+    "sku": "FILTER-100",
+    "quantity": 1,
+    "unit_price": "39.00"
+   }
+  ],
+  "total": "235.00"
+ },
+ {
+  "order_no": "W10014",
+  "customer_no": "C246",
+  "ordered_at": "2026-11-06T03:05:00+00:00",
+  "updated_at": "2026-11-06T03:10:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "SKJE-MAL",
+    "quantity": 1,
+    "unit_price": "49.00"
+   },
+   {
+    "sku": "TERMOS-1L",
+    "quantity": 1,
+    "unit_price": "349.00"
+   }
+  ],
+  "total": "398.00"
+ },
+ {
+  "order_no": "W10015",
+  "customer_no": "C201",
+  "ordered_at": "2026-11-06T10:44:00+00:00",
+  "updated_at": "2026-11-06T10:49:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "SKJE-MAL",
+    "quantity": 4,
+    "unit_price": "49.00"
+   },
+   {
+    "sku": "TE-GRONN",
+    "quantity": 3,
+    "unit_price": "79.00"
+   }
+  ],
+  "total": "433.00"
+ },
+ {
+  "order_no": "W10016",
+  "customer_no": "C203",
+  "ordered_at": "2026-11-06T17:29:00+00:00",
+  "updated_at": "2026-11-06T17:34:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "TE-GRONN",
+    "quantity": 1,
+    "unit_price": "79.00"
+   },
+   {
+    "sku": "FILTER-100",
+    "quantity": 4,
+    "unit_price": "39.00"
+   }
+  ],
+  "total": "235.00"
+ },
+ {
+  "order_no": "W10017",
+  "customer_no": "C225",
+  "ordered_at": "2026-11-07T00:13:00+00:00",
+  "updated_at": "2026-11-07T00:18:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "TE-GRONN",
+    "quantity": 2,
+    "unit_price": "79.00"
+   },
+   {
+    "sku": "TERMOS-1L",
+    "quantity": 4,
+    "unit_price": "349.00"
+   }
+  ],
+  "total": "1554.00"
+ },
+ {
+  "order_no": "W10018",
+  "customer_no": "C235",
+  "ordered_at": "2026-11-07T07:58:00+00:00",
+  "updated_at": "2026-11-07T08:03:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "KOPP-ROSA",
+    "quantity": 4,
+    "unit_price": "89.00"
+   },
+   {
+    "sku": "SKJE-MAL",
+    "quantity": 4,
+    "unit_price": "49.00"
+   }
+  ],
+  "total": "552.00"
+ },
+ {
+  "order_no": "W10019",
+  "customer_no": "C245",
+  "ordered_at": "2026-11-07T14:17:00+00:00",
+  "updated_at": "2026-11-07T14:22:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "KANNE-06",
+    "quantity": 3,
+    "unit_price": "299.00"
+   }
+  ],
+  "total": "897.00"
+ },
+ {
+  "order_no": "W10020",
+  "customer_no": "C211",
+  "ordered_at": "2026-11-07T21:26:00+00:00",
+  "updated_at": "2026-11-07T21:31:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "KANNE-06",
+    "quantity": 2,
+    "unit_price": "299.00"
+   },
+   {
+    "sku": "KOPP-HVIT",
+    "quantity": 1,
+    "unit_price": "89.00"
+   }
+  ],
+  "total": "687.00"
+ },
+ {
+  "order_no": "W10021",
+  "customer_no": "C231",
+  "ordered_at": "2026-11-08T04:09:00+00:00",
+  "updated_at": "2026-11-08T04:14:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "KVERN-01",
+    "quantity": 1,
+    "unit_price": "649.00"
+   }
+  ],
+  "total": "649.00"
+ },
+ {
+  "order_no": "W10022",
+  "customer_no": "C234",
+  "ordered_at": "2026-11-08T11:53:00+00:00",
+  "updated_at": "2026-11-08T11:58:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "TE-GRONN",
+    "quantity": 1,
+    "unit_price": "79.00"
+   },
+   {
+    "sku": "SKJE-MAL",
+    "quantity": 2,
+    "unit_price": "49.00"
+   },
+   {
+    "sku": "KANNE-06",
+    "quantity": 4,
+    "unit_price": "299.00"
+   }
+  ],
+  "total": "1373.00"
+ },
+ {
+  "order_no": "W10023",
+  "customer_no": "C225",
+  "ordered_at": "2026-11-08T18:23:00+00:00",
+  "updated_at": "2026-11-08T18:28:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "TERMOS-1L",
+    "quantity": 1,
+    "unit_price": "349.00"
+   },
+   {
+    "sku": "KOPP-HVIT",
+    "quantity": 4,
+    "unit_price": "89.00"
+   },
+   {
+    "sku": "SKJE-MAL",
+    "quantity": 4,
+    "unit_price": "49.00"
+   }
+  ],
+  "total": "901.00"
+ },
+ {
+  "order_no": "W10024",
+  "customer_no": "C212",
+  "ordered_at": "2026-11-09T01:25:00+00:00",
+  "updated_at": "2026-11-09T01:30:00+00:00",
+  "currency": "NOK",
+  "lines": [
+   {
+    "sku": "KOPP-HVIT",
+    "quantity": 4,
+    "unit_price": "89.00"
+   },
+   {
+    "sku": "KVERN-01",
+    "quantity": 1,
+    "unit_price": "649.00"
+   }
+  ],
+  "total": "1005.00"
+ }
+]

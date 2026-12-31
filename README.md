@@ -1,0 +1,98 @@
+# Order Sync
+
+[![Tests](https://github.com/KristofferM1996/order-sync/actions/workflows/tests.yml/badge.svg)](https://github.com/KristofferM1996/order-sync/actions/workflows/tests.yml)
+
+An integration in Python that moves orders from a web shop to an ERP system. The shop has a REST API with JSON, the ERP takes XML, and an SQL database in between keeps track of every order.
+
+**Both systems are made up** and run on your own PC, so you can try it without any accounts.
+
+```mermaid
+flowchart LR
+    shop[Web shop<br>REST, JSON] -->|1. fetch new and changed orders| db[(SQL database)]
+    db -->|2. send checked orders| erp[ERP system<br>REST, XML]
+    erp -->|3. compare| db
+    db --> person[Unclear orders<br>go to a person]
+```
+
+## The problem
+
+Moving data from one system to another is easy when everything works. The hard part is what happens when it does not. If the ERP saves an order but the answer is lost, should the order be sent again? If the program stops halfway, where does it continue? And how do you know that both systems have the same orders?
+
+## Try it
+
+You need Python 3.12 or newer.
+
+```
+git clone https://github.com/KristofferM1996/order-sync.git
+cd order-sync
+python -m pip install -r requirements.txt
+python -m order_sync demo
+```
+
+The demo makes the shop fail once and loses one answer from the ERP. Every order still arrives exactly once:
+
+```
+First run. The shop is down for a moment, and one answer from the ERP is lost:
+WARNING GET http://127.0.0.1:50691/orders, attempt 1: status 503
+WARNING POST http://127.0.0.1:50694/sales-orders, attempt 1: status 500
+WARNING Order W10018 was refused: unknown product KOPP-ROSA
+New or changed: 24. Sent: 22. Refused: 1. Waiting: 0. Differences from the ERP: 0.
+
+Second run. Nothing is new, so nothing is sent again:
+New or changed: 0. Sent: 0. Refused: 0. Waiting: 0. Differences from the ERP: 0.
+
+Review
+order_no  customer_no  ordered_at                 reason
+W10010    C207         2026-11-04T23:19:00+00:00  the lines add up to 782.00, but the total is 882.00
+W10018    C235         2026-11-07T07:58:00+00:00  refused by the ERP: unknown product KOPP-ROSA
+```
+
+Two of the 24 example orders have mistakes on purpose, to show where they end up.
+
+To run the two systems and the sync separately, start `python -m demo` in one window. It prints the addresses and keys. In another window, set `SHOP_API_KEY` and `ERP_API_KEY`, and run:
+
+```
+python -m order_sync sync --shop-url http://127.0.0.1:8001 --erp-url http://127.0.0.1:8002
+python -m order_sync report daily_sales
+```
+
+## Choices worth explaining
+
+- **Sending twice is safe.** The ERP recognises an order by its number and returns the same receipt. So when an answer is lost, the program can try again without making a second order.
+- **A page of orders and the time of the last change are saved in one transaction.** After a crash, the next run continues from the right place.
+- **Only temporary errors are tried again:** a lost connection, "too many requests" and server errors. The program waits longer each time, or as long as the system asks. A wrong key stops it at once.
+- **After three failures in a row it stops sending.** The remaining orders wait for the next run.
+- **An order that is changed after it was sent goes to a person.** The program does not guess whether the ERP should be corrected.
+- **Amounts are stored as whole øre.** `0.29 * 100` is 28.999… in ordinary decimals, and that is how totals end up one øre wrong.
+- **The two systems are compared after every run.** "No errors" is not proof that they match.
+
+## The SQL
+
+The queries are in [`order_sync/sql`](order_sync/sql), one file for each report:
+
+| Report | What it shows | SQL used |
+|---|---|---|
+| `differences` | Orders where the database and the ERP disagree | `FULL OUTER JOIN`, `CASE` |
+| `daily_sales` | Sales per day with a running total | `WITH`, window function |
+| `top_products` | Products with the highest sales | `JOIN`, `RANK` |
+| `review` | Orders a person must look at | |
+| `status` | Number of orders and value in each status | `GROUP BY` |
+
+## Tests
+
+```
+python -m pip install -r requirements-dev.txt
+python -m ruff check .
+python -m pytest
+```
+
+There are 30 tests. Eleven of them run the whole flow over HTTP, with pages, errors, lost answers and changed orders. GitHub Actions runs them on Windows and Linux.
+
+## Limits
+
+- Real systems have their own APIs and rules. `order_sync/systems.py` is the part that would change.
+- It runs once each time it is started. A scheduler must start it again, and only one run at a time.
+- SQLite fits one program on one PC. Several at once would need a database server.
+- Deleted orders and refunds are not handled.
+
+The code was written with AI coding agents.
