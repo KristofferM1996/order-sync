@@ -166,3 +166,9 @@ def test_a_wrong_company_or_customer_is_found_before_anything_is_sent(world):
 def test_products_are_only_added_once(world):
     assert world.erp.add_products(PRODUCTS) == 0
     assert world.state.items["BRETT-TRE"]["unitPrice"] == 719.2, "the price in Business Central is without VAT"
+
+
+def test_missing_key_files_are_named(tmp_path):
+    (tmp_path / "config.json").write_text("{}", encoding="utf-8")
+    with pytest.raises(ValueError, match="is missing key.pem, cert.cer"):
+        BusinessCentral.from_folder("CRONUS NO", "C1", tmp_path)

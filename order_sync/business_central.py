@@ -72,6 +72,8 @@ class BusinessCentral:
     @classmethod
     def from_folder(cls, company, customer, folder=FOLDER):
         """Reads the tenant, the program's ID and the key from a folder outside the repository."""
+        if missing := [name for name in ("config.json", "key.pem", "cert.cer") if not (folder / name).is_file()]:
+            raise ValueError(f"{folder} is missing {', '.join(missing)}. The README explains how to make them")
         settings = json.loads((folder / "config.json").read_text(encoding="utf-8-sig"))
         sign_in = SignIn(settings["tenant"], settings["client"], (folder / "key.pem").read_bytes(),
                          (folder / "cert.cer").read_bytes())

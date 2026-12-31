@@ -90,7 +90,6 @@ It adds the eight example products and then the orders. The product settings fit
 - **The program signs in as itself, with a certificate.** No person's password is used, and there is no shared secret to leak. The private key never leaves the PC.
 - **An order and its lines are sent in one call.** If one product is unknown, Business Central saves nothing, so there are no half orders.
 - **Only problems with the order itself send it to a person.** A missing permission stops the whole run, so 22 good orders are not blamed for it.
-
 - **A page of orders and the time of the last change are saved in one transaction.** After a crash, the next run continues from the right place.
 - **Only temporary errors are tried again:** a lost connection, "too many requests" and server errors. The program waits longer each time, or as long as the system asks. A wrong key stops it at once.
 - **After three failures in a row it stops sending.** The remaining orders wait for the next run.
@@ -118,7 +117,7 @@ python -m ruff check .
 python -m pytest
 ```
 
-There are 36 tests. Most of them run the whole flow over HTTP, with pages, errors, lost answers and changed orders. The tests use a small copy of Business Central that follows the rules I saw in the real one. GitHub Actions runs them on Windows and Linux.
+There are 37 tests. Most of them run the whole flow over HTTP, with pages, errors, lost answers and changed orders. The tests use a small copy of Business Central that follows the rules I saw in the real one. GitHub Actions runs them on Windows and Linux.
 
 ## Limits
 
