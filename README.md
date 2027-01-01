@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/KristofferM1996/order-sync/actions/workflows/tests.yml/badge.svg)](https://github.com/KristofferM1996/order-sync/actions/workflows/tests.yml)
 
-**Moves orders from a web shop to Microsoft Dynamics 365 Business Central, so that every order arrives exactly once.**
+**Moves orders from a web shop to Microsoft Dynamics 365 Business Central, without making two orders when an answer is lost.**
 
 ## [Try to break it in your browser](https://kristofferm1996.github.io/order-sync/)
 
@@ -20,7 +20,7 @@ The shop sells chess equipment and is made up. Business Central is real: a trial
 
 The last two have mistakes on purpose. Running it again sent nothing.
 
-`Python` · `REST APIs` · `Business Central` · `Microsoft Entra ID` · `SQL` · `JSON and XML`
+`Python` · `SQL` · `REST API` · `JSON` · `XML` · `Dynamics 365 Business Central` · `Microsoft Entra ID` · `GitHub Actions`
 
 ```mermaid
 flowchart LR
@@ -36,9 +36,9 @@ Moving data from one system to another is easy when everything works. The hard p
 
 **Business Central does not stop duplicates.** I sent it the same order number twice, and got two orders. So the program looks for the order before every attempt. In a run against the real system, I threw away the answer to one order. The program found the order and did not make a second one.
 
-## Try it without any accounts
+## Try it
 
-The program can also send to a small ERP that runs on your own PC and takes XML.
+You do not need any accounts. The program can also send to a small ERP that runs on your own PC and takes XML.
 
 You need Python 3.12 or newer.
 
@@ -76,7 +76,7 @@ python -m order_sync sync --shop-url http://127.0.0.1:8001 --erp-url http://127.
 python -m order_sync report daily_sales
 ```
 
-## Use it with your own Business Central
+### With your own Business Central
 
 1. Register an app in Microsoft Entra ID with the application permission `API.ReadWrite.All` for Business Central, and upload a certificate.
 2. Add the app on the page **Microsoft Entra Applications** in Business Central, with the permission set `D365 BUS FULL ACCESS`.
