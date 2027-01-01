@@ -4,6 +4,10 @@
 
 **Moves orders from a web shop to Microsoft Dynamics 365 Business Central, so that every order arrives exactly once.**
 
+## [Try to break it in your browser](https://kristofferm1996.github.io/order-sync/)
+
+Choose what goes wrong: a lost answer, a system that goes down or a customer who changes an order. Then follow the 24 orders. You can also turn off the safety check, and see one order arrive twice.
+
 ![Sales orders from the chess shop in Business Central, with the web shop's order number in its own column](docs/business-central.png)
 
 The shop sells chess equipment and is made up. Business Central is real: a trial version with Microsoft's demo company. Here is what happened with 24 example orders:
@@ -117,7 +121,7 @@ python -m ruff check .
 python -m pytest
 ```
 
-There are 37 tests. Most of them run the whole flow over HTTP, with pages, errors, lost answers and changed orders. The tests use a small copy of Business Central that follows the rules I saw in the real one. GitHub Actions runs them on Windows and Linux.
+There are 38 tests. Most of them run the whole flow over HTTP, with pages, errors, lost answers and changed orders. The tests use [a small copy of Business Central](demo/business_central.py) that follows the rules I saw in the real one. The web page plays recordings of the program, made with `python -m demo.record`, and a test fails if they no longer match. GitHub Actions runs them on Windows and Linux.
 
 ## Limits
 

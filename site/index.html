@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Sync</title>
+<meta name="description" content="Break the connection between a web shop and Business Central, and see that every order still arrives exactly once.">
+<meta property="og:title" content="Order Sync">
+<meta property="og:description" content="Break the connection between a web shop and Business Central, and see that every order still arrives exactly once.">
+<meta property="og:image" content="https://kristofferm1996.github.io/order-sync/preview.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="pawn" viewBox="0 0 40 48"><path d="M20 4a8 8 0 0 1 5.6 13.7H29v4h-4.3c.5 6.3 3 10.3 6.8 14.3H8.5c3.8-4 6.3-8 6.8-14.3H11v-4h3.4A8 8 0 0 1 20 4Z"/><path d="M7 38h26v6H7z"/></symbol></svg>
+
+<header>
+  <div>
+    <h1>24 chess orders. One bad connection.</h1>
+    <p>Order Sync moves orders from a web shop to Microsoft Dynamics 365 Business Central. Choose what goes wrong, and see whether every order arrives exactly once.</p>
+  </div>
+  <a href="https://github.com/KristofferM1996/order-sync">See the code on GitHub</a>
+</header>
+
+<main>
+  <form id="choices" aria-label="What goes wrong">
+    <fieldset>
+      <legend>What goes wrong?</legend>
+      <label><input type="radio" name="scenario" value="lost" checked><span>An answer gets lost</span></label>
+      <label><input type="radio" name="scenario" value="unchecked"><span>The same, with no safety check</span></label>
+      <label><input type="radio" name="scenario" value="down"><span>Business Central goes down</span></label>
+      <label><input type="radio" name="scenario" value="changed"><span>A customer changes an order</span></label>
+      <label><input type="radio" name="scenario" value="fine"><span>Nothing</span></label>
+    </fieldset>
+  </form>
+
+  <section class="table" id="table" aria-label="The orders">
+    <div class="side">
+      <h2>Web shop <b id="left">24</b></h2>
+      <div class="board" id="shop"></div>
+    </div>
+    <div class="middle">
+      <svg viewBox="0 0 120 40" aria-hidden="true"><path d="M2 12h108m-8-8 8 8-8 8" /><path id="back" d="M118 30H10m8-8-8 8 8 8" /></svg>
+      <div class="buttons"><button id="run" form="choices" class="main">Send the orders</button><button id="skip" type="button" hidden>Show the result</button></div>
+      <p id="now" aria-live="polite"></p>
+    </div>
+    <div class="side central">
+      <h2>Business Central <b id="arrived">0</b></h2>
+      <div class="board" id="erp"></div>
+    </div>
+  </section>
+
+  <section class="result" id="result" aria-live="polite" hidden>
+    <h2 id="verdict"></h2>
+    <p id="why"></p>
+    <dl id="numbers"></dl>
+  </section>
+
+  <section class="order" id="order">
+    <div>
+      <h2 id="o-title"></h2>
+      <p id="o-status"></p>
+      <ul id="o-lines"></ul>
+    </div>
+    <div>
+      <h3>What the program did with it</h3>
+      <ol id="o-steps"></ol>
+    </div>
+  </section>
+
+  <footer>
+    <p>The page plays recordings of the real Python program, run against a small copy of Business Central. A test checks that the recordings still match the code. The waiting times are shortened.</p>
+    <p>The shop and its orders are made up. The program has also sent them to a real Business Central trial, where 22 of 24 arrived and two were stopped because of mistakes put there on purpose. <a href="https://github.com/KristofferM1996/order-sync#readme">See the result</a></p>
+  </footer>
+</main>
+<script src="runs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
