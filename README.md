@@ -132,4 +132,4 @@ There are 38 tests. Most of them run the whole flow over HTTP, with pages, error
 - SQLite fits one program on one PC. Several at once would need a database server.
 - Deleted orders and refunds are not handled.
 
-The code was written with AI coding agents.
+The code was written with AI coding agents. [MIT licence](LICENSE).
