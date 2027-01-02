@@ -41,7 +41,7 @@ button:disabled{opacity:.45;cursor:default}
 .sq.on{box-shadow:inset 0 0 0 3px var(--teal)}
 .sq:focus-visible{outline:3px solid var(--teal);outline-offset:-3px;z-index:2}
 .sq svg,.fly svg{position:absolute;left:18%;top:6%;width:64%;height:66%;fill:var(--ivory);stroke:#4a2e20;stroke-width:1.6}
-.central .sq svg,.fly.in svg{fill:#136f73;stroke:#062f31}
+.central .sq svg{fill:#136f73;stroke:#062f31}
 .sq i{position:absolute;bottom:2px;left:0;right:0;font:650 12.5px/1.2 var(--sans);text-align:center}
 .sq.stopped svg{fill:#b3311b;stroke:#4d1206}
 .sq.stopped i,.sq.twice i{background:#7c1f0f;color:#fff;bottom:0;padding:1px 0 2px}

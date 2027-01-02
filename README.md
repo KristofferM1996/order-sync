@@ -18,7 +18,7 @@ The shop sells chess equipment and is made up. Business Central is real: a trial
 | Stopped, because the lines did not add up to the total | 1 |
 | Refused by Business Central, because the product does not exist | 1 |
 
-The last two have mistakes on purpose. Running it again sent nothing.
+The last two have mistakes on purpose. Running it again sent nothing. Later, the new version read the same 22 orders from Business Central and compared customers, lines and totals. It found no differences.
 
 `Python` · `SQL` · `REST API` · `JSON` · `XML` · `Dynamics 365 Business Central` · `Microsoft Entra ID` · `GitHub Actions`
 
@@ -56,10 +56,10 @@ First run. The shop is down for a moment, and one answer from the ERP is lost:
 WARNING GET http://127.0.0.1:50691/orders, attempt 1: status 503
 WARNING POST http://127.0.0.1:50694/sales-orders, attempt 1: status 500
 WARNING Order W10018 was refused: unknown product BRETT-GLASS
-New or changed: 24. Sent: 22. Refused: 1. Waiting: 0. Differences from the ERP: 0.
+New or changed: 24. Sent: 22. Refused: 1. Waiting: 0. For a person: 2. Differences from the ERP: 0.
 
 Second run. Nothing is new, so nothing is sent again:
-New or changed: 0. Sent: 0. Refused: 0. Waiting: 0. Differences from the ERP: 0.
+New or changed: 0. Sent: 0. Refused: 0. Waiting: 0. For a person: 2. Differences from the ERP: 0.
 
 Review
 order_no  customer_no  ordered_at                 reason
@@ -76,18 +76,39 @@ python -m order_sync sync --shop-url http://127.0.0.1:8001 --erp-url http://127.
 python -m order_sync report daily_sales
 ```
 
+The program ends with 0 when everything is in order, 1 when something is left to do, and 2 when it had to stop. Warnings go to stderr, so the reports can be sent on to another program.
+
+### When an order needs a person
+
+```
+python -m order_sync report review
+python -m order_sync report changes
+python -m order_sync history W10018
+python -m order_sync retry W10018
+python -m order_sync approve W10010
+```
+
+`changes` shows the version in the shop next to the one in the ERP. `retry` sends an order again after you have fixed what made the ERP refuse it. `approve` means that you have looked at the order. If it is in the ERP, it is accepted as it is there. If not, it is closed and will not be sent.
+
 ### With your own Business Central
 
-1. Register an app in Microsoft Entra ID with the application permission `API.ReadWrite.All` for Business Central, and upload a certificate.
-2. Add the app on the page **Microsoft Entra Applications** in Business Central, with the permission set `D365 BUS FULL ACCESS`.
-3. Make one customer that all the web orders belong to.
-4. Put `config.json` (`{"tenant": "...", "client": "..."}`), `key.pem` and `cert.cer` in a folder named `.order-sync` in your home folder.
+1. Make a folder named `.order-sync` in your home folder, and make a key and a certificate in it. OpenSSL comes with Git for Windows:
+
+   ```
+   openssl req -x509 -newkey rsa:2048 -nodes -days 365 -subj "/CN=order-sync" -keyout key.pem -out cert.cer
+   ```
+
+   `key.pem` is the private key, without a password. Never share it. `cert.cer` can be text (PEM) or binary (DER).
+2. Register an app in Microsoft Entra ID with the application permission `API.ReadWrite.All` for Business Central, and upload `cert.cer`.
+3. Add the app on the page **Microsoft Entra Applications** in Business Central, with the permission set `D365 BUS FULL ACCESS`.
+4. Make one customer that all the web orders belong to.
+5. Put `config.json` in the same folder, with the ID of your tenant and of the app: `{"tenant": "...", "client": "..."}`.
 
 ```
-python -m order_sync --db output/bc.db business-central --company "CRONUS NO" --customer C00010
+python -m order_sync business-central --company "CRONUS NO" --customer C00010
 ```
 
-It adds the eight example products and then the orders. The product settings fit the Norwegian demo company.
+It adds the eight example products and then the orders. The product settings fit the Norwegian demo company. Add `--environment` and a name to use a sandbox instead of `production`. These orders have their own database, `output/bc.db`, so add `--db output/bc.db` before `report` and the other commands.
 
 ## Choices worth explaining
 
@@ -95,11 +116,70 @@ It adds the eight example products and then the orders. The product settings fit
 - **An order and its lines are sent in one call.** If one product is unknown, Business Central saves nothing, so there are no half orders.
 - **Only problems with the order itself send it to a person.** A missing permission stops the whole run, so 22 good orders are not blamed for it.
 - **A page of orders and the time of the last change are saved in one transaction.** After a crash, the next run continues from the right place.
-- **Only temporary errors are tried again:** a lost connection, "too many requests" and server errors. The program waits longer each time, or as long as the system asks. A wrong key stops it at once.
+- **Only temporary errors are tried again:** a lost connection, "too many requests" and server errors. The program waits longer each time, or as long as the system asks. If that is more than a minute, it stops and leaves the rest to the next run. A wrong key stops it at once.
 - **After three failures in a row it stops sending.** The remaining orders wait for the next run.
+- **"Not sent" and "may have been sent" are not the same.** An order is marked as `uncertain` before it is sent, and stays so until there is an answer. The next run looks for it first.
+- **An order that is found in the ERP is compared before it is marked as sent.** The customer may have changed it while the answer was lost.
 - **An order that is changed after it was sent goes to a person.** The program does not guess whether the ERP should be corrected.
+- **The sales reports use what the ERP has,** not what the shop changed later.
+- **An order belongs to the day it was made in Norway.** Just after midnight, it is still the day before in UTC.
 - **Amounts are stored as whole øre.** `0.29 * 100` is 28.999… in ordinary decimals, and that is how totals end up one øre wrong.
-- **The two systems are compared after every run.** "No errors" is not proof that they match.
+- **The two systems are compared after every run:** customer, products, quantities, prices and total. "No errors" is not proof that they match.
+- **One database belongs to one ERP, and only one run can use it at a time.**
+
+## The database
+
+```mermaid
+erDiagram
+    orders ||--o{ order_lines : "has"
+    orders ||--o{ order_events : "history"
+    orders |o--o| erp_orders : "compared with"
+    erp_orders ||--o{ erp_lines : "has"
+    orders {
+        text order_no PK
+        text status "ready, uncertain, sent, review or closed"
+        text reason "why it needs a person"
+        text customer_no
+        text order_date "the day in Norway"
+        int total_ore
+        text content_hash "the version in the shop"
+        text sent_hash "the version in the ERP"
+        text erp_no UK
+    }
+    order_lines {
+        text order_no PK, FK
+        int line_no PK
+        text sku
+        int quantity
+        int unit_price_ore
+    }
+    order_events {
+        int event_id PK
+        text order_no FK
+        text at
+        text event
+        text detail
+    }
+    erp_orders {
+        text order_no PK
+        text erp_no
+        text customer_no
+        int total_ore
+    }
+    erp_lines {
+        text order_no PK, FK
+        int line_no PK
+        text sku
+        numeric quantity
+        int unit_price_ore
+    }
+    sync_state {
+        text name PK "last_change and erp"
+        text value
+    }
+```
+
+`orders` is what the shop has, and `erp_orders` is what the ERP has. The diagram shows the most important columns. All of them are in [`schema.sql`](order_sync/sql/schema.sql). A database from the first version is upgraded automatically.
 
 ## The SQL
 
@@ -107,7 +187,8 @@ The queries are in [`order_sync/sql`](order_sync/sql), one file for each report:
 
 | Report | What it shows | SQL used |
 |---|---|---|
-| `differences` | Orders where the database and the ERP disagree | `FULL OUTER JOIN`, `CASE` |
+| `differences` | Orders where the database and the ERP disagree | `WITH`, `FULL OUTER JOIN`, `CASE` |
+| `changes` | What is different, with both values next to each other | `UNION ALL`, `HAVING` |
 | `daily_sales` | Sales per day with a running total | `WITH`, window function |
 | `top_products` | Products with the highest sales | `JOIN`, `RANK` |
 | `review` | Orders a person must look at | |
@@ -121,14 +202,15 @@ python -m ruff check .
 python -m pytest
 ```
 
-There are 38 tests. Most of them run the whole flow over HTTP, with pages, errors, lost answers and changed orders. The tests use [a small copy of Business Central](demo/business_central.py) that follows the rules I saw in the real one. The web page plays recordings of the program, made with `python -m demo.record`, and a test fails if they no longer match. GitHub Actions runs them on Windows and Linux.
+There are 114 tests. Most of them run the whole flow over HTTP, with pages, errors, lost answers and changed orders. GitHub Actions shows how much of the code they cover. The tests use [a small copy of Business Central](demo/business_central.py) that follows the rules I saw in the real one. The web page plays recordings of the program, made with `python -m demo.record`, and a test fails if they no longer match. GitHub Actions runs them on Windows and Linux.
 
 ## Limits
 
 - It is tried with a trial version and example orders, not in a real business.
+- These parts are only tested against the small copy, not the real Business Central: orders that have been invoiced, and getting a new token when the old one is withdrawn.
 - If Business Central is slow and saves an order after the program has looked for it, there could still be two. The comparison would stop and say so.
-- The orders are not shipped or invoiced.
-- It runs once each time it is started. A scheduler must start it again, and only one run at a time.
+- The program does not ship or invoice the orders. If someone does it in Business Central, the orders are found among the invoices.
+- It runs once each time it is started. A scheduler must start it again.
 - SQLite fits one program on one PC. Several at once would need a database server.
 - Deleted orders and refunds are not handled.
 

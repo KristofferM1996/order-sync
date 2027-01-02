@@ -26,7 +26,19 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install -r requirements-dev.txt
       - run: python -m ruff check .
-      - run: python -m pytest -q
+      - run: python -m pytest -q --cov --cov-report=term-missing
+      - name: Show the test coverage on the page for this run
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.14'
+        run: |
+          echo "### Test coverage" >> "$GITHUB_STEP_SUMMARY"
+          python -m coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
+      - name: Install it as a program, and run the demo
+        run: |
+          python -m pip install --no-deps -e .
+          order-sync demo
+      - name: Check the JavaScript
+        if: matrix.os == 'ubuntu-latest'
+        run: npx --yes eslint@10.17.0 site/app.js
   publish:
     # The demo page. Only when every test has passed.
     needs: tests

@@ -17,3 +17,6 @@ def test_the_recordings_match_the_program():
     assert "more than one order with the number W10007" in scenarios["unchecked"][0]["stopped"]
     assert scenarios["changed"][1]["orders"]["W10003"][:2] == [
         "review", "the order was changed in the shop after it was sent"]
+    assert scenarios["changed"][1]["summary"]["differences"] == 1
+    assert [scenarios["down"][0]["orders"][f"W100{number}"][0] for number in ("07", "08", "09", "11")] == [
+        "uncertain", "uncertain", "uncertain", "ready"]

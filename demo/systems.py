@@ -4,6 +4,7 @@ import json
 import threading
 import xml.etree.ElementTree as ET
 from collections import deque
+from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
 
@@ -15,7 +16,13 @@ SHOP_KEY, ERP_KEY = "demo-shop-key", "demo-erp-key"
 
 
 def place(order):
-    return order["updated_at"], order["order_no"]
+    """Sorted by the real time, because 10:00+02:00 is earlier than 09:00+00:00."""
+    return datetime.fromisoformat(order["updated_at"]).astimezone(UTC), order["order_no"]
+
+
+def read_place(cursor):
+    time, _, number = cursor.partition("|")
+    return datetime.fromisoformat(time).astimezone(UTC), number
 
 
 def create_shop(orders=None, page_size=10):
@@ -29,10 +36,13 @@ def create_shop(orders=None, page_size=10):
             raise HTTPException(401)
         if app.state.failures:
             raise HTTPException(app.state.failures.popleft(), headers={"Retry-After": "1"})
-        start = tuple(cursor.split("|")) if cursor else (updated_since, "")
+        start = read_place(cursor or updated_since or "1970-01-01T00:00:00+00:00")
         found = sorted((o for o in app.state.orders if place(o) > start), key=place)
         page = found[:page_size]
-        return {"orders": page, "next_cursor": "|".join(place(page[-1])) if len(found) > page_size else None}
+        if len(found) <= page_size:
+            return {"orders": page, "next_cursor": None}
+        time, number = place(page[-1])
+        return {"orders": page, "next_cursor": f"{time.isoformat()}|{number}"}
 
     return app
 
@@ -51,6 +61,13 @@ def create_erp():
         root = ET.Element("Error")
         ET.SubElement(root, "Message").text = message
         return xml(status, root)
+
+    def saved_order(order):
+        """The order as it was received, with the ERP's own number and total."""
+        root = ET.fromstring(order["body"])
+        root.set("erpNumber", order["erp_no"])
+        root.find("Total").text = order["total"]
+        return root
 
     def check_key(key):
         if key != ERP_KEY:
@@ -83,10 +100,15 @@ def create_erp():
     def list_orders(x_api_key: str = Header("")):
         check_key(x_api_key)
         root = ET.Element("SalesOrders")
-        for number, order in app.state.saved.items():
-            element = ET.SubElement(root, "SalesOrder", number=number, erpNumber=order["erp_no"])
-            ET.SubElement(element, "Total", currency="NOK").text = order["total"]
+        root.extend(saved_order(order) for order in app.state.saved.values())
         return xml(200, root)
+
+    @app.get("/sales-orders/{number:path}")
+    def one_order(number: str, x_api_key: str = Header("")):
+        check_key(x_api_key)
+        if number not in app.state.saved:
+            return error(404, f"there is no order {number}")
+        return xml(200, saved_order(app.state.saved[number]))
 
     return app
 

@@ -1,6 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "order-sync"
+version = "1.1.0"
+description = "Moves orders from a web shop to Dynamics 365 Business Central, without duplicates when an answer is lost"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+# The exact versions that are tested are in requirements.txt.
+dependencies = ["cryptography>=45", "requests>=2.32", "tzdata; sys_platform == 'win32'"]
+
+[project.optional-dependencies]
+# The made-up shop and ERP. Sending to real systems with "order-sync sync" does not need them.
+demo = ["fastapi>=0.115", "uvicorn>=0.30"]
+
+[project.scripts]
+order-sync = "order_sync.__main__:main"
+
+[tool.setuptools]
+packages = ["order_sync", "demo"]
+
+[tool.setuptools.package-data]
+order_sync = ["sql/*.sql"]
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["order_sync"]
+branch = true
 
 [tool.ruff]
 line-length = 120

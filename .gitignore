@@ -4,3 +4,7 @@ __pycache__/
 .ruff_cache/
 output/
 *.db
+*.egg-info/
+build/
+.coverage
+*.db.lock
